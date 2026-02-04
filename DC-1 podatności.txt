@@ -1,0 +1,75 @@
+
+Starting Nmap 7.95 ( https://nmap.org ) at 2026-02-04 05:00 EST
+Pre-scan script results:
+| broadcast-avahi-dos: 
+|   Discovered hosts:
+|     224.0.0.251
+|   After NULL UDP avahi packet DoS (CVE-2011-1002).
+|_  Hosts are all up (not vulnerable).
+Nmap scan report for 192.168.133.129
+Host is up (0.000075s latency).
+Not shown: 997 closed tcp ports (reset)
+PORT    STATE SERVICE
+22/tcp  open  ssh
+80/tcp  open  http
+|_http-dombased-xss: Couldn't find any DOM based XSS.
+| http-vuln-cve2014-3704: 
+|   VULNERABLE:
+|   Drupal - pre Auth SQL Injection Vulnerability
+|     State: VULNERABLE (Exploitable)
+|     IDs:  CVE:CVE-2014-3704
+|         The expandArguments function in the database abstraction API in
+|         Drupal core 7.x before 7.32 does not properly construct prepared
+|         statements, which allows remote attackers to conduct SQL injection
+|         attacks via an array containing crafted keys.
+|           
+|     Disclosure date: 2014-10-15
+|     References:
+|       http://www.securityfocus.com/bid/70595
+|       https://www.sektioneins.de/en/advisories/advisory-012014-drupal-pre-auth-sql-injection-vulnerability.html
+|       https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2014-3704
+|_      https://www.drupal.org/SA-CORE-2014-005
+|_http-stored-xss: Couldn't find any stored XSS vulnerabilities.
+| http-csrf: 
+| Spidering limited to: maxdepth=3; maxpagecount=20; withinhost=192.168.133.129
+|   Found the following possible CSRF vulnerabilities: 
+|     
+|     Path: http://192.168.133.129:80/
+|     Form id: user-login-form
+|     Form action: /node?destination=node
+|     
+|     Path: http://192.168.133.129:80/user/password
+|     Form id: user-pass
+|     Form action: /user/password
+|     
+|     Path: http://192.168.133.129:80/user/register
+|     Form id: user-register-form
+|     Form action: /user/register
+|     
+|     Path: http://192.168.133.129:80/node?destination=node
+|     Form id: user-login-form
+|     Form action: /node?destination=node
+|     
+|     Path: http://192.168.133.129:80/user/
+|     Form id: user-login
+|     Form action: /user/
+|     
+|     Path: http://192.168.133.129:80/user
+|     Form id: user-login
+|_    Form action: /user
+| http-enum: 
+|   /rss.xml: RSS or Atom feed
+|   /robots.txt: Robots file
+|   /UPGRADE.txt: Drupal file
+|   /INSTALL.txt: Drupal file
+|   /INSTALL.mysql.txt: Drupal file
+|   /INSTALL.pgsql.txt: Drupal file
+|   /: Drupal version 7 
+|   /README: Interesting, a readme.
+|   /README.txt: Interesting, a readme.
+|   /0/: Potentially interesting folder
+|_  /user/: Potentially interesting folder
+111/tcp open  rpcbind
+MAC Address: 00:50:56:3E:78:1F (VMware)
+
+Nmap done: 1 IP address (1 host up) scanned in 204.44 seconds
